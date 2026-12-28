@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#08090d">
+<title>SAUMYA CREATION — ULTIMATE CINEMA STUDIO</title>
+<style>
+:root{--bg:#08090d;--panel:#11141b;--panel2:#171b24;--gold:#d8b77c;--gold2:#f2dfb8;--muted:#9ca3ad;--line:#30313a;--good:#a7d6b2}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#3a2d20 0,#11131a 36%,#08090d 78%);color:#f5f1e9;font-family:Inter,system-ui,Arial,sans-serif}
+header{padding:23px 15px 17px;text-align:center;border-bottom:1px solid #ffffff12}.brand{font:clamp(24px,6vw,39px) Georgia,serif;letter-spacing:.2em;color:var(--gold2)}.tag{font-size:9px;letter-spacing:.28em;color:#bba47b;margin-top:8px}
+main{max-width:1180px;margin:auto;padding:16px 12px 40px}.intro{text-align:center;margin:13px auto 19px}.intro h1{font:italic 27px Georgia,serif;font-weight:400;margin:0 0 6px}.intro p{font-size:12px;color:var(--muted);margin:0}
+.grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(300px,.95fr);gap:14px}.panel{background:linear-gradient(145deg,#171a22,#101218);border:1px solid var(--line);border-radius:17px;padding:14px;box-shadow:0 16px 55px #0005}.panel h2{font:18px Georgia,serif;color:var(--gold2);font-weight:400;margin:0 0 12px}.preview{background:#030407;border:1px solid #4a3b29;border-radius:12px;overflow:hidden;position:relative;aspect-ratio:9/16;max-height:670px;min-height:300px;display:grid;place-items:center}canvas{width:100%;height:100%;object-fit:contain;display:block}.empty{position:absolute;text-align:center;color:#aaa08f;padding:25px;font-size:13px}.empty b{display:block;color:var(--gold2);font:22px Georgia,serif;margin-bottom:8px}
+.row{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid #78603d;background:#211c16;color:var(--gold2);padding:10px 13px;border-radius:10px;font-weight:650;font-size:12px;cursor:pointer}.btn.primary{background:linear-gradient(120deg,#efd5a2,#b48a50);color:#17120a;border:0}.btn:disabled{opacity:.4}.upload{display:block;text-align:center;padding:14px;border:1px dashed #927448;background:#1a1712;border-radius:11px;color:var(--gold2);font-size:13px;cursor:pointer}.upload small{display:block;color:var(--muted);font-size:10px;margin-top:4px}input[type=file]{display:none}
+.thumbs{display:flex;gap:7px;overflow:auto;padding:9px 0}.thumb{width:55px;height:66px;object-fit:cover;border:1px solid #655238;border-radius:7px;opacity:.65}.thumb.active{opacity:1;border:2px solid var(--gold2)}
+.section{border-top:1px solid #ffffff12;padding-top:12px;margin-top:12px}.section h3{font-size:11px;letter-spacing:.15em;color:#cbb58e;text-transform:uppercase;margin:0 0 10px}.field{margin:11px 0}.field label{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:#d8d0c4;margin-bottom:7px}.field input[type=range]{width:100%;accent-color:var(--gold)}select,input[type=text]{width:100%;padding:10px;background:#0b0e14;color:#f5f1e9;border:1px solid #3d3b39;border-radius:9px;font-size:12px}
+.effects{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}.effect{display:flex;gap:7px;align-items:center;padding:9px;border:1px solid #38363a;background:#10131a;border-radius:9px;font-size:11px;color:#ddd;cursor:pointer}.effect input{accent-color:var(--gold)}
+.meta{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.hint{font-size:10px;color:#9e9b99;line-height:1.5}.status{font-size:11px;color:var(--gold2);min-height:18px;margin-top:9px}.progress{height:5px;background:#292a30;border-radius:9px;overflow:hidden;margin-top:8px}.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#a47b43,#f3dba9)}
+.pill{font-size:9px;color:#b7d7bd;border:1px solid #42634a;padding:3px 7px;border-radius:20px}.footer{text-align:center;color:#716b64;font-size:9px;letter-spacing:.16em;margin:22px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.preview{max-height:610px}.panel{padding:12px}.intro h1{font-size:24px}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/fix-webm-duration@1.0.6/fix-webm-duration.js"></script>
+</head>
+<body>
+<header><div class="brand">SAUMYA CREATION</div><div class="tag">ULTRA CINEMATIC EXPERIENCE · EVERY PHOTO GETS ITS MOMENT</div></header>
+<main>
+<div class="intro"><h1>Make a moment unforgettable.</h1><p>A premium photo-film director: choreographed entrances, cinematic looks, scene pacing and your own soundtrack.</p></div>
+<div class="grid">
+<section class="panel">
+<h2>Live cinematic monitor <span class="pill" id="previewTag">STANDBY</span></h2>
+<div class="preview"><canvas id="view" width="1080" height="1920"></canvas><div class="empty" id="empty"><b>Your film starts here</b>Add 1–5 photos, choose your effects and play the preview.</div></div>
+<div class="row" style="margin-top:10px"><button class="btn primary" id="play">▶ Play preview</button><button class="btn" id="pause">Ⅱ Pause</button><button class="btn" id="prev">‹ Scene</button><button class="btn" id="next">Scene ›</button></div>
+<div class="status" id="status">Add photos to begin.</div>
+<div class="section"><h3>Photo sequence</h3><label class="upload" for="photos">＋ Add / replace photographs<small>Choose up to 5 JPG, PNG or WEBP images</small></label><input id="photos" type="file" accept="image/*" multiple><div class="thumbs" id="thumbs"></div><div class="row"><button class="btn" id="remove">Remove selected</button><button class="btn" id="move">Use as opening photo</button></div></div>
+</section>
+<aside class="panel">
+<h2>Director's control room</h2>
+<div class="section" style="border:0;padding:0;margin:0"><h3>01 · Visual treatment</h3>
+<div class="field"><label>Color grade</label><select id="grade"><option value="gold">Champagne gold</option><option value="noir">Noir black & white</option><option value="silver">Silver moonlight</option><option value="warm">Warm vintage film</option><option value="rose">Rose glow</option><option value="matrix">Digital emerald</option></select></div>
+<div class="field"><label>Transition style</label><select id="transition"><option value="dissolve">Soft cinematic dissolve</option><option value="flash">Light flash</option><option value="glitch">Digital glitch</option><option value="wipe">Golden light sweep</option><option value="none">Clean cut</option></select></div>
+<div class="field"><label>ASCII moment</label><select id="asciiMode"><option value="morph">Photo → ASCII → Photo</option><option value="particles">ASCII reveal with particles</option><option value="overlay">ASCII texture overlay</option><option value="off">No ASCII in video</option></select></div>
+</div>
+<div class="section"><h3>02 · Cinematic recipes</h3>
+<div class="field"><label>One-touch director preset</label><select id="preset"><option value="custom">Custom — keep my settings</option><option value="royal">Royal Gold — luxury glow</option><option value="noir">Noir Cinema — dramatic monochrome</option><option value="dream">Dreamscape — soft dreamy light</option><option value="retro">Vintage Film — nostalgic grain</option><option value="digital">Digital Muse — futuristic ASCII</option><option value="minimal">Pure Portrait — clean and elegant</option></select></div>
+<p class="hint">A preset configures the grade, transition and effects. You can still change every setting afterwards.</p>
+</div>
+<div class="section"><h3>03 · Choose effects</h3><div class="effects">
+<label class="effect"><input type="checkbox" data-fx="particles" checked> ✦ Gold particles</label>
+<label class="effect"><input type="checkbox" data-fx="grain" checked> ▦ Film grain</label>
+<label class="effect"><input type="checkbox" data-fx="light" checked> ◉ Light leaks</label>
+<label class="effect"><input type="checkbox" data-fx="vignette" checked> ◌ Cinematic vignette</label>
+<label class="effect"><input type="checkbox" data-fx="glow"> ✧ Soft glow</label>
+<label class="effect"><input type="checkbox" data-fx="scan"> ≋ Scan texture</label>
+<label class="effect"><input type="checkbox" data-fx="bokeh"> ◇ Bokeh lights</label>
+<label class="effect"><input type="checkbox" data-fx="shake"> ↝ Subtle camera drift</label>
+<label class="effect"><input type="checkbox" data-fx="rgb"> ◈ RGB split</label>
+<label class="effect"><input type="checkbox" data-fx="halftone"> ▤ Halftone texture</label>
+<label class="effect"><input type="checkbox" data-fx="mirror"> ◫ Mirror reflection</label>
+<label class="effect"><input type="checkbox" data-fx="burn"> ✺ Film-burn edge</label>
+</div></div>
+<div class="section"><h3>04 · Advanced portrait controls</h3>
+<div class="field"><label>Camera move</label><select id="cameraMove"><option value="auto">Intelligent slow push</option><option value="push">Slow push-in</option><option value="pull">Slow pull-out</option><option value="panL">Pan left</option><option value="panR">Pan right</option><option value="float">Dream float</option></select></div>
+<div class="field"><label>ASCII appearance</label><select id="asciiLook"><option value="dense">Dense character portrait</option><option value="minimal">Minimal clean characters</option><option value="dots">Dot matrix</option><option value="blocks">Block mosaic</option></select></div>
+<div class="field"><label>Portrait focus <b id="focusLabel">Center</b></label><input id="focus" type="range" min="0" max="100" value="50"></div>
+</div>
+<div class="section"><h3>05 · Film settings</h3>
+<div class="field"><label>Video duration <b id="durLabel">40 seconds</b></label><input id="duration" type="range" min="15" max="90" step="5" value="40"></div>
+<div class="field"><label>Output resolution</label><select id="resolution"><option value="720">720 × 1280 · Faster</option><option value="1080" selected>1080 × 1920 · Full HD</option><option value="1440">1440 × 2560 · Ultra (heavy)</option></select></div>
+<div class="meta">
+<div class="field"><label>Frame rate</label><select id="fps"><option>24</option><option selected>30</option><option>60</option></select></div>
+<div class="field"><label>Quality</label><select id="quality"><option value="6">Standard</option><option value="10" selected>High</option><option value="16">Ultra</option></select></div>
+</div>
+<div class="field"><label>Camera motion <b id="motionLabel">Cinematic</b></label><input id="motion" type="range" min="0" max="3" value="2"></div>
+</div>
+<div class="section"><h3>06 · Soundtrack</h3><label class="upload" for="music">♫ Add your own music<small>MP3, M4A, WAV or supported audio file</small></label><input id="music" type="file" accept="audio/*"><div class="field"><label>Music volume <b id="volLabel">70%</b></label><input id="volume" type="range" min="0" max="100" value="70"></div><div class="row"><button class="btn" id="musicPlay">▶ Test music</button><button class="btn" id="musicStop">Stop music</button></div><div class="hint" id="musicName">No soundtrack selected.</div></div>
+<div class="section"><h3>07 · Scene & typography lab</h3>
+<div class="field"><label>Canvas format</label><select id="aspect"><option value="portrait">Portrait · 9:16</option><option value="landscape">Landscape · 16:9</option><option value="square">Square · 1:1</option></select></div>
+<div class="field"><label>Opening title</label><input id="titleText" type="text" maxlength="48" placeholder="A moment worth remembering"></div>
+<div class="field"><label>Subtitle / dedication</label><input id="subtitleText" type="text" maxlength="90" placeholder="A little piece of forever"></div>
+<div class="field"><label>Typography placement</label><select id="textPlace"><option value="bottom">Elegant lower third</option><option value="center">Center title</option><option value="top">Top editorial</option></select></div>
+<div class="field"><label>Text visibility</label><select id="textMode"><option value="all">Throughout the film</option><option value="opening">Opening scene only</option><option value="closing">Closing scene only</option></select></div>
+<div class="row"><label class="effect"><input id="signature" type="checkbox" checked> SAUMYA CREATION signature</label><label class="effect"><input id="safeFrame" type="checkbox" checked> Safe-frame guides in preview</label></div>
+<div class="field"><label>Scene hold balance <b id="holdLabel">Even</b></label><input id="hold" type="range" min="1" max="5" value="3"></div>
+<div class="row"><button class="btn" id="sceneUp">↑ Move scene earlier</button><button class="btn" id="sceneDown">↓ Move scene later</button></div>
+<p class="hint">Reorder photos to change the story. Text and signature are rendered into the exported film.</p>
+</div>
+<div class="section"><h3>08 · Premium scene choreography</h3>
+<div class="field"><label>Next photo entry animation</label><select id="entryStyle">
+<option value="cinema">Cinematic fade + slow zoom</option><option value="zoom">Dramatic zoom-in reveal</option><option value="particles">Particle Dissolve</option><option value="parallax">3D Parallax</option><option value="slide">Luxury side-slide reveal</option><option value="curtain">Golden curtain reveal</option><option value="iris">Spotlight / iris reveal</option><option value="rise">Elegant rise from below</option><option value="flash">White flash reveal</option><option value="blur">Dream blur reveal</option><option value="wipe">Cinematic light-sweep wipe</option><option value="glitch">Digital split-glitch</option><option value="cut">Instant clean entrance</option>
+</select></div>
+<div class="field"><label>Entry animation duration <b id="entryTimeLabel">1.8 sec</b></label><input id="entryTime" type="range" min="5" max="35" value="18"></div>
+<div class="field"><label>Customize animation for selected photo</label><div class="hint" id="sceneAnimLabel">Select a photo thumbnail to customize its animation.</div></div>
+<div class="field"><label>Selected photo ENTRY</label><select id="sceneEntry">
+<option value="cinema">Cinematic fade + slow zoom</option><option value="zoom">Dramatic zoom-in reveal</option><option value="particles">Particle Dissolve</option><option value="parallax">3D Parallax</option><option value="slide">Luxury side-slide reveal</option><option value="curtain">Golden curtain reveal</option><option value="iris">Spotlight / iris reveal</option><option value="rise">Elegant rise from below</option><option value="flash">White flash reveal</option><option value="blur">Dream blur reveal</option><option value="wipe">Cinematic light-sweep wipe</option><option value="glitch">Digital split-glitch</option><option value="cut">Instant clean entrance</option>
+</select></div>
+<div class="field"><label>Selected photo EXIT</label><select id="sceneExit"><option value="fade">Fade to black</option><option value="dim">Cinematic dim-out</option><option value="particles">Particle dissolve out</option><option value="blur">Motion blur exit</option><option value="zoom">Cinematic zoom-out exit</option><option value="hold">Hold then next scene</option></select></div>
+<div class="field"><label>Scene ending</label><select id="exitStyle"><option value="fade">Fade to black before next photo</option><option value="dim">Cinematic dim-out</option><option value="hold">Hold full photo, then next entry</option></select></div>
+<div class="field"><label>Film atmosphere</label><select id="filmLook"><option value="clean">Clean luxury</option><option value="anamorphic">Anamorphic widescreen glow</option><option value="soft">Soft portrait diffusion</option><option value="noir">Deep cinematic contrast</option></select></div>
+<div class="field"><label>Letterbox bars</label><input id="letterbox" type="range" min="0" max="18" value="0"></div>
+<div class="field"><label>Edge frame treatment</label><select id="frameStyle"><option value="none">No frame</option><option value="gold">Fine champagne border</option><option value="white">Minimal white border</option><option value="double">Double luxury frame</option></select></div>
+<div class="field"><label>Scene pacing <b id="paceLabel">Balanced</b></label><input id="pace" type="range" min="1" max="5" value="3"></div>
+<p class="hint">Every photo gets its own clean scene and a fresh entry animation. The next photo begins only after the previous scene has finished.</p>
+</div>
+<div class="section"><h3>09 · Export masterpiece</h3><div class="row"><button class="btn primary" id="export">⇩ Render video</button><button class="btn" id="asciiPng">ASCII PNG</button><button class="btn" id="asciiTxt">ASCII TXT</button></div><div class="progress"><span id="bar"></span></div><div class="status" id="exportStatus">Ultimate studio ready. Add photos, set your story and render.</div><p class="hint">Export records the actual canvas animation and mixes your selected music. MP4 is used only if your browser supports MP4 recording; otherwise it exports high-quality WebM. Keep the page open and screen awake while rendering. The recorder is finalized after the last frame to preserve the full selected duration.</p></div>
+</aside>
+</div>
+<div class="footer">SAUMYA CREATION · ULTRA CINEMATIC DIRECTOR · V6</div>
+</main>
+<script>
+(()=>{
+const $=id=>document.getElementById(id),canvas=$('view'),ctx=canvas.getContext('2d',{alpha:false});
+let photos=[],chosen=0,raf=0,playing=false,elapsed=0,started=0,audioFile=null,audioCtx=null,sourceNode=null,gainNode=null,musicPreview=null,asciiCache=null;
+const entryChoices=['cinema','zoom','particles','blur','parallax','slide','curtain','iris','rise','flash','wipe','glitch','cut'];
+const defaultEntries=['zoom','particles','blur','parallax','wipe'];
+const defaultExits=['dim','particles','blur','zoom','fade'];
+let sceneEntries=[],sceneExits=[];
+const chars='@#W$9876543210?!abc;:+=-,._ ';
+const grades={gold:{bg:'#080706',hi:[246,216,164],mid:[153,111,58]},noir:{bg:'#050505',hi:[250,250,250],mid:[135,135,135]},silver:{bg:'#080c12',hi:[222,235,246],mid:[111,132,153]},warm:{bg:'#140b08',hi:[255,203,157],mid:[170,91,49]},rose:{bg:'#10080d',hi:[255,207,218],mid:[168,93,123]},matrix:{bg:'#020a06',hi:[155,255,188],mid:[28,142,79]}};
+function msg(t){$('status').textContent=t}
+function effects(){return [...document.querySelectorAll('[data-fx]:checked')].map(x=>x.dataset.fx)}
+function resize(){let n=+$('resolution').value,ratio=$('aspect')?.value||'portrait',h=ratio==='landscape'?Math.round(n*9/16):ratio==='square'?n:Math.round(n*16/9);if(canvas.width!==n||canvas.height!==h){canvas.width=n;canvas.height=h}const box=canvas.parentElement;if(box)box.style.aspectRatio=ratio==='landscape'?'16 / 9':ratio==='square'?'1 / 1':'9 / 16'}
+function cover(c,img,zoom=1,dx=0,dy=0){let w=c.canvas.width,h=c.canvas.height,s=Math.max(w/img.width,h/img.height)*zoom,iw=img.width*s,ih=img.height*s;let focus=(+$('focus').value/100-.5)*w*.18;c.drawImage(img,(w-iw)/2+dx-focus,(h-ih)/2+dy,iw,ih)}
+function asciiDraw(img,alpha=1){let w=canvas.width,h=canvas.height,cols=+$('resolution').value>=1440?170:144,rows=Math.round(cols*16/9),tmp=document.createElement('canvas');tmp.width=cols;tmp.height=rows;let t=tmp.getContext('2d');t.drawImage(img,0,0,cols,rows);let d=t.getImageData(0,0,cols,rows).data,g=grades[$('grade').value];ctx.save();ctx.globalAlpha=alpha;ctx.fillStyle=g.bg;ctx.fillRect(0,0,w,h);let cw=w/cols,ch=h/rows;ctx.font=`${Math.max(7,Math.floor(ch*.86))}px monospace`;ctx.textAlign='center';ctx.textBaseline='middle';for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){let i=(y*cols+x)*4,l=.2126*d[i]+.7152*d[i+1]+.0722*d[i+2],char=chars[Math.min(chars.length-1,Math.floor((255-l)/256*chars.length))];ctx.fillStyle=l>180?`rgb(${g.hi})`:`rgb(${g.mid})`;ctx.globalAlpha=alpha*(.42+l/450);ctx.fillText(char,(x+.5)*cw,(y+.5)*ch)}ctx.restore()}
+function seeded(i,t){return (Math.sin(i*127.1+t*.0007)*43758.5453)%1}
+function syncSceneAnimationControls(){
+ const label=$('sceneAnimLabel');if(!photos.length){label.textContent='Add photos first.';return}
+ label.textContent=`Editing photo ${chosen+1} of ${photos.length} · changes apply only to this photo`;
+ $('sceneEntry').value=sceneEntries[chosen]||defaultEntries[chosen%defaultEntries.length];
+ $('sceneExit').value=sceneExits[chosen]||defaultExits[chosen%defaultExits.length];
+}
+function render(ms=0){
+ resize();
+ const w=canvas.width,h=canvas.height;
+ ctx.fillStyle='#030407';ctx.fillRect(0,0,w,h);
+ if(!photos.length)return;
+ const total=+$('duration').value*1000;
+ // Every photo receives equal screen time; selecting a thumbnail only edits that scene.
+ const weights=photos.map(()=>1);
+ const sum=weights.reduce((a,b)=>a+b,0);
+ let cursor=0,idx=0,local=0,span=total/photos.length;
+ for(let i=0;i<photos.length;i++){const part=total*weights[i]/sum;if(ms<cursor+part||i===photos.length-1){idx=i;local=Math.max(0,Math.min(1,(ms-cursor)/part));span=part;break}cursor+=part}
+ const img=photos[idx],next=photos[(idx+1)%photos.length],prev=photos[Math.max(0,idx-1)];
+ const grade=grades[$('grade').value],fx=effects(),move=$('cameraMove').value,motion=+$('motion').value;
+ const ease=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t)};
+ const entrySecs=(+$('entryTime').value||18)/10;
+ const entryP=ease(Math.min(1,(local*span)/(entrySecs*1000)));
+ const baseZoom=1.025+motion*.009;
+ function photo(im,progress,sceneIndex,extraZoom=0){
+   let z=baseZoom+extraZoom;
+   let dx=0,dy=0;
+   const drift=(progress-.5)*w*.018*(motion/3);
+   if(move==='pull')z=1.10-progress*.075;
+   else if(move==='push')z=1.015+progress*.085;
+   else if(move==='panL'){z=1.09;dx=progress*w*.07}
+   else if(move==='panR'){z=1.09;dx=-progress*w*.07}
+   else if(move==='float'){z=1.06;dx=Math.sin(ms/1300+sceneIndex)*w*.012;dy=Math.cos(ms/1700+sceneIndex)*h*.009}
+   else {dx=drift;dy=Math.sin(progress*Math.PI*2+sceneIndex)*h*.004*motion}
+   cover(ctx,im,z,dx,dy);
+ }
+ // Main scene image with a deliberate, gentle camera move.
+ ctx.save();photo(img,local,idx);ctx.restore();
+ const exitMode=sceneExits[idx]||$('exitStyle').value;
+ if(idx<photos.length-1&&local>.70&&exitMode!=='hold'){
+   const outP=ease((local-.70)/.30);
+   ctx.save();
+   if(exitMode==='blur'){ctx.globalAlpha=outP*.45;ctx.filter=`blur(${outP*Math.min(24,w*.02)}px)`;photo(img,local,idx,.04*outP);ctx.filter='none'}
+   else if(exitMode==='zoom'){ctx.globalAlpha=outP*.55;photo(img,local,idx,.22*outP)}
+   else if(exitMode==='particles'){
+     ctx.globalAlpha=outP*.45;ctx.fillStyle='#f5d59b';for(let q=0;q<100;q++){let x=Math.abs(seeded(q+idx*31,ms))*w,y=Math.abs(seeded(q+700+idx*31,ms))*h;ctx.beginPath();ctx.arc(x,y,1+outP*(q%5+1)*2,0,Math.PI*2);ctx.fill()}
+     ctx.fillStyle='#030407';ctx.globalAlpha=outP*.22;ctx.fillRect(0,0,w,h);
+   }else{ctx.fillStyle='#000';ctx.globalAlpha=outP*(exitMode==='dim'?.38:.78);ctx.fillRect(0,0,w,h)}
+   ctx.restore();
+ }
+ // Each scene has a separate exit and the next scene has its own entry.
+ // The overlap is rendered as two real images, not a black flash between stills.
+ const transStart=.70,transP=ease((local-transStart)/(1-transStart));
+ if(idx<photos.length-1 && local>transStart){
+   const style=sceneEntries[idx+1]||$('entryStyle').value;
+   ctx.save();
+   if(style==='cinema'||style==='zoom'||style==='blur'){
+     // Motion-blur entrance uses several directional ghost exposures.
+     if(style==='blur'){
+       for(let g=4;g>=1;g--){ctx.globalAlpha=transP*.13;ctx.filter=`blur(${(1-transP)*Math.min(22,w*.018)}px)`;photo(next,transP,idx+1,.12*(1-transP));ctx.translate((1-transP)*g*w*.006,0)}
+       ctx.setTransform(1,0,0,1,0,0);ctx.filter='none';ctx.globalAlpha=transP*.55;photo(next,transP,idx+1,.12*(1-transP));
+     }else{ctx.globalAlpha=transP;if(style==='zoom')photo(next,transP,idx+1,.34*(1-transP));else photo(next,transP,idx+1,.10*(1-transP))}
+   }else if(style==='particles'){
+     // Gold particle dissolve: the incoming portrait is revealed through expanding circles.
+     const cell=Math.max(18,Math.round(w/34)),cols=Math.ceil(w/cell),rows=Math.ceil(h/cell);
+     ctx.beginPath();
+     for(let yy=0;yy<rows;yy++)for(let xx=0;xx<cols;xx++){
+       const seed=Math.abs(seeded(yy*cols+xx,idx*997)),threshold=transP*1.35+seed*.52;
+       if(threshold>.52){ctx.moveTo(xx*cell+cell/2,yy*cell+cell/2);ctx.arc(xx*cell+cell/2,yy*cell+cell/2,cell*.58*Math.min(1,(threshold-.52)*3.2),0,Math.PI*2)}
+     }
+     ctx.clip();ctx.globalAlpha=1;photo(next,transP,idx+1,.16*(1-transP));ctx.restore();ctx.save();
+     ctx.globalAlpha=.75*(1-transP);for(let q=0;q<90;q++){let x=Math.abs(seeded(q+idx*99,ms))*w,y=Math.abs(seeded(q+500+idx*99,ms))*h;ctx.fillStyle='#f6d59b';ctx.fillRect(x,y,2+q%3,2+q%3)}
+   }else if(style==='parallax'){
+     // Layered scale/offset treatment creates a restrained 3D depth illusion.
+     ctx.globalAlpha=1;ctx.save();ctx.filter=`blur(${Math.max(2,w*.006)}px)`;photo(next,transP,idx+1,.30);ctx.restore();ctx.filter='none';
+     ctx.globalAlpha=transP;ctx.save();ctx.translate((1-transP)*w*.035,(transP-.5)*h*.012);photo(next,transP,idx+1,.10);ctx.restore();
+   }else if(style==='slide'){
+     ctx.beginPath();ctx.rect(w*(1-transP),0,w*transP,h);ctx.clip();photo(next,transP,idx+1,.08);
+   }else if(style==='curtain'){
+     const x=w*transP;ctx.beginPath();ctx.rect(0,0,x,h);ctx.clip();photo(next,transP,idx+1,.08);
+     ctx.restore();ctx.save();const beam=ctx.createLinearGradient(x-30,0,x+30,0);beam.addColorStop(0,'#d9b77700');beam.addColorStop(.5,'#ffe7b8dd');beam.addColorStop(1,'#d9b77700');ctx.fillStyle=beam;ctx.fillRect(x-30,0,60,h);
+   }else if(style==='iris'){
+     ctx.beginPath();ctx.arc(w/2,h/2,Math.max(w,h)*.76*transP,0,Math.PI*2);ctx.clip();photo(next,transP,idx+1,.06);
+   }else if(style==='rise'){
+     ctx.beginPath();ctx.rect(0,h*(1-transP),w,h*transP);ctx.clip();photo(next,transP,idx+1,.08);
+   }else if(style==='flash'){
+     photo(next,transP,idx+1,.08);ctx.fillStyle='#fff';ctx.globalAlpha=Math.sin(transP*Math.PI)*.55;ctx.fillRect(0,0,w,h);
+   }else if(style==='cut'){
+     if(transP>.5)photo(next,transP,idx+1,0);
+   }else if(style==='wipe'){
+     ctx.beginPath();ctx.rect(0,0,w*transP,h);ctx.clip();photo(next,transP,idx+1,.06);
+     ctx.restore();ctx.save();const x=w*transP,beam=ctx.createLinearGradient(x-45,0,x+45,0);beam.addColorStop(0,'#f6d99a00');beam.addColorStop(.5,'#f6d99acc');beam.addColorStop(1,'#f6d99a00');ctx.fillStyle=beam;ctx.fillRect(x-45,0,90,h);
+   }else if(style==='glitch'){
+     if(transP>.12){ctx.globalAlpha=Math.min(1,transP*1.6);photo(next,transP,idx+1,.04)}
+     if(transP<.88){ctx.globalAlpha=.22;for(let k=0;k<12;k++){let yy=((k*97+Math.floor(ms/35)*19)%h);ctx.drawImage(canvas,0,yy,w,Math.max(2,h*.003),((k%2)?1:-1)*w*.012,yy,w,Math.max(2,h*.003))}}
+   }else{
+     ctx.globalAlpha=transP;photo(next,transP,idx+1,0);
+   }
+   ctx.restore();
+ }
+ // Strong, independent entry animation is applied to EVERY scene, not only photo 1.
+ // The previous-scene transition hands off to this per-photo entrance.
+ {
+   const entryWindow=Math.min(.30,Math.max(.12,entrySecs*1000/span));
+   if(local<entryWindow){
+     const p=ease(local/entryWindow),style=sceneEntries[idx]||$('entryStyle').value;
+     ctx.save();
+     if(style==='flash'){
+       ctx.fillStyle='#fff';ctx.globalAlpha=(1-p)*.82;ctx.fillRect(0,0,w,h);
+     }else if(style==='blur'){
+       ctx.globalAlpha=.72*(1-p);ctx.filter=`blur(${(1-p)*Math.min(34,w*.03)}px)`;
+       photo(img,p,idx,.20*(1-p));ctx.filter='none';
+     }else if(style==='zoom'||style==='cinema'){
+       ctx.fillStyle='#030407';ctx.globalAlpha=(1-p)*.72;ctx.fillRect(0,0,w,h);
+       ctx.globalAlpha=1;photo(img,p,idx,style==='zoom'?.42*(1-p):.18*(1-p));
+     }else if(style==='particles'){
+       ctx.globalCompositeOperation='destination-out';
+       for(let q=0;q<260;q++){let x=Math.abs(seeded(q+idx*311,idx+ms*.03))*w,y=Math.abs(seeded(q+500+idx*311,idx+ms*.03))*h;ctx.beginPath();ctx.arc(x,y,(1-p)*Math.max(w,h)*.045,0,Math.PI*2);ctx.fill()}
+     }else if(style==='parallax'){
+       ctx.globalAlpha=.48*(1-p);ctx.fillStyle='#030407';ctx.fillRect(0,0,w,h);
+       ctx.globalAlpha=1;photo(img,p,idx,.28*(1-p));
+     }else if(style==='slide'||style==='wipe'||style==='curtain'||style==='rise'){
+       ctx.fillStyle='#030407';
+       if(style==='rise')ctx.fillRect(0,0,w,h*(1-p));
+       else if(style==='slide')ctx.fillRect(w*p,0,w*(1-p),h);
+       else ctx.fillRect(0,0,w*(1-p),h);
+       if(style==='curtain'||style==='wipe'){let x=style==='rise'?h*p:w*p;ctx.fillStyle='#f1d39b';ctx.globalAlpha=.65*(1-p);if(style==='rise')ctx.fillRect(0,x-5,w,10);else ctx.fillRect(x-5,0,10,h)}
+     }else if(style==='iris'){
+       ctx.fillStyle='#030407';ctx.beginPath();ctx.rect(0,0,w,h);ctx.arc(w/2,h/2,Math.max(w,h)*.78*p,0,Math.PI*2,true);ctx.fill('evenodd');
+     }else if(style==='glitch'){
+       ctx.globalAlpha=(1-p)*.55;ctx.fillStyle='#050505';
+       for(let q=0;q<18;q++){let yy=(q*137+Math.floor(ms/28)*23)%h;ctx.fillRect((q%3)*w*.04,yy,w*(.65+(q%4)*.08),Math.max(3,h*.009))}
+     }else if(style==='iris'){
+       ctx.fillStyle='#030407';ctx.globalAlpha=(1-p)*.5;ctx.fillRect(0,0,w,h);
+     }
+     ctx.restore();
+   }
+ }
+ // Cinematic treatment overlays.
+ if(fx.includes('glow')){ctx.save();ctx.globalCompositeOperation='screen';ctx.globalAlpha=.10;ctx.filter='blur(24px)';ctx.drawImage(canvas,0,0);ctx.restore();ctx.filter='none'}
+ if(fx.includes('light')){const x=(.2+.6*(.5+.5*Math.sin(ms/1900)))*w,gr=ctx.createRadialGradient(x,h*.18,0,x,h*.18,Math.max(w,h)*.48);gr.addColorStop(0,'#f6d59b30');gr.addColorStop(1,'#f6d59b00');ctx.fillStyle=gr;ctx.fillRect(0,0,w,h)}
+ if(fx.includes('particles')){for(let i=0;i<100;i++){let x=Math.abs(seeded(i,ms))*w,y=(Math.abs(seeded(i+211,ms))*h+ms*(.008+i%4*.004))%h;ctx.beginPath();ctx.fillStyle=`rgba(${grade.hi.join(',')},${.12+(i%5)*.045})`;ctx.arc(x,y,1+(i%4)*.65,0,Math.PI*2);ctx.fill()}}
+ if(fx.includes('bokeh')){for(let i=0;i<14;i++){let x=Math.abs(seeded(i+88,ms))*w,y=Math.abs(seeded(i+900,ms))*h;ctx.beginPath();ctx.strokeStyle='#f4d9a655';ctx.lineWidth=2;ctx.arc(x,y,8+(i%5)*8,0,Math.PI*2);ctx.stroke()}}
+ if(fx.includes('grain')){for(let i=0;i<650;i++){let x=Math.abs(seeded(i+33,ms*2))*w,y=Math.abs(seeded(i+777,ms*2))*h;ctx.fillStyle=i%2?'#fff':'#000';ctx.globalAlpha=.035;ctx.fillRect(x,y,2,2)}ctx.globalAlpha=1}
+ if(fx.includes('scan')){ctx.fillStyle='#fff';ctx.globalAlpha=.045;for(let y=0;y<h;y+=5)ctx.fillRect(0,y,w,1);ctx.globalAlpha=1}
+ if(fx.includes('vignette')){let v=ctx.createRadialGradient(w/2,h/2,h*.18,w/2,h/2,h*.76);v.addColorStop(0,'#00000000');v.addColorStop(1,'#000000a8');ctx.fillStyle=v;ctx.fillRect(0,0,w,h)}
+ if(fx.includes('burn')){let edge=ctx.createRadialGradient(w/2,h/2,h*.4,w/2,h/2,h*.78);edge.addColorStop(0,'#ff8a3500');edge.addColorStop(.78,'#e56b2420');edge.addColorStop(1,'#ff9b3d88');ctx.fillStyle=edge;ctx.fillRect(0,0,w,h)}
+ if($('asciiMode').value!=='off'&&local>.40&&local<.72){const a=Math.sin((local-.40)/.32*Math.PI);if($('asciiMode').value==='overlay'){ctx.save();ctx.globalAlpha=.20*a;asciiDraw(img,.65);ctx.restore()}else asciiDraw(img,a)}
+ const film=$('filmLook').value;
+ if(film==='anamorphic'){ctx.save();ctx.globalCompositeOperation='screen';let flare=ctx.createLinearGradient(0,h*.38,w,h*.62);flare.addColorStop(0,'#d8bd8a00');flare.addColorStop(.48,'#d8bd8a18');flare.addColorStop(.52,'#ffffff20');flare.addColorStop(1,'#d8bd8a00');ctx.fillStyle=flare;ctx.fillRect(0,h*.35,w,h*.3);ctx.restore()}
+ if(film==='noir'){ctx.fillStyle='#000';ctx.globalAlpha=.12;ctx.fillRect(0,0,w,h);ctx.globalAlpha=1}
+ const bars=(+$('letterbox').value||0)/100;if(bars){ctx.fillStyle='#030303';ctx.fillRect(0,0,w,h*bars);ctx.fillRect(0,h*(1-bars),w,h*bars)}
+ const frame=$('frameStyle').value;if(frame!=='none'){ctx.save();let pad=w*.035;ctx.strokeStyle=frame==='white'?'#ffffffaa':'#e7c995bb';ctx.lineWidth=Math.max(2,w*.0015);ctx.strokeRect(pad,pad*(h/w),w-2*pad,h-2*pad*(h/w));if(frame==='double'){ctx.strokeStyle='#e7c99577';ctx.lineWidth=Math.max(1,w*.0008);ctx.strokeRect(pad*1.8,pad*(h/w)*1.8,w-3.6*pad,h-3.6*pad*(h/w))}ctx.restore()}
+ const title=$('titleText').value.trim(),sub=$('subtitleText').value.trim(),tm=$('textMode').value,show=tm==='all'||(tm==='opening'&&idx===0)||(tm==='closing'&&idx===photos.length-1);
+ if(show&&(title||sub)){let place=$('textPlace').value,cy=place==='top'?h*.16:place==='center'?h*.5:h*.78;ctx.save();ctx.textAlign='center';ctx.shadowColor='#000';ctx.shadowBlur=w*.018;ctx.fillStyle='#f5e4c4';ctx.font=`${Math.round(w*.052)}px Georgia`;ctx.fillText(title,w/2,cy,w*.82);if(sub){ctx.fillStyle='#eadcc5';ctx.font=`${Math.round(w*.024)}px Arial`;ctx.fillText(sub,w/2,cy+w*.055,w*.82)}ctx.restore()}
+ if($('signature').checked){ctx.save();ctx.textAlign='center';ctx.fillStyle='#f0d6a4';ctx.globalAlpha=.72;ctx.font=`${Math.round(w*.018)}px Arial`;ctx.fillText('SAUMYA CREATION',w/2,h*.955);ctx.restore()}
+ if($('safeFrame').checked&&!playing){ctx.save();ctx.strokeStyle='#f5d9a055';ctx.lineWidth=Math.max(1,w*.001);ctx.setLineDash([w*.008,w*.008]);ctx.strokeRect(w*.08,h*.06,w*.84,h*.88);ctx.restore()}
+}
+function setThumbs(){let el=$('thumbs');el.innerHTML='';photos.forEach((im,i)=>{let c=document.createElement('canvas');c.width=70;c.height=84;let x=c.getContext('2d');let s=Math.max(70/im.width,84/im.height);x.drawImage(im,(70-im.width*s)/2,(84-im.height*s)/2,im.width*s,im.height*s);let a=document.createElement('img');a.src=c.toDataURL();a.className='thumb'+(i===chosen?' active':'');a.onclick=()=>{chosen=i;setThumbs();syncSceneAnimationControls();render(elapsed)};el.append(a)})}
+$('photos').onchange=async e=>{let fs=[...e.target.files].slice(0,5);photos=[];for(let f of fs){let url=URL.createObjectURL(f),im=new Image();await new Promise(ok=>{im.onload=ok;im.onerror=ok;im.src=url});if(im.naturalWidth)photos.push(im)}chosen=0;sceneEntries=photos.map((_,i)=>defaultEntries[i%defaultEntries.length]);sceneExits=photos.map((_,i)=>defaultExits[i%defaultExits.length]);syncSceneAnimationControls();$('empty').style.display=photos.length?'none':'block';$('previewTag').textContent=photos.length?'READY':'STANDBY';setThumbs();render(0);msg(`${photos.length} photo(s) loaded. Choose your look and play preview.`)};
+$('remove').onclick=()=>{if(!photos.length)return;photos.splice(chosen,1);sceneEntries.splice(chosen,1);sceneExits.splice(chosen,1);chosen=Math.max(0,chosen-1);syncSceneAnimationControls();$('empty').style.display=photos.length?'none':'block';setThumbs();render(elapsed);msg('Selected photo removed.')};
+$('move').onclick=()=>{if(!photos.length)return;let p=photos.splice(chosen,1)[0],en=sceneEntries.splice(chosen,1)[0],ex=sceneExits.splice(chosen,1)[0];photos.unshift(p);sceneEntries.unshift(en);sceneExits.unshift(ex);chosen=0;syncSceneAnimationControls();setThumbs();render(elapsed);msg('Selected photo is now the opening scene.')};
+$('play').onclick=()=>{if(!photos.length){msg('Add photos first.');return}if(playing)return;playing=true;started=performance.now()-elapsed;$('previewTag').textContent='PLAYING';function tick(n){if(!playing)return;elapsed=n-started;render(elapsed);raf=requestAnimationFrame(tick)}raf=requestAnimationFrame(tick)};
+$('pause').onclick=()=>{playing=false;cancelAnimationFrame(raf);$('previewTag').textContent='PAUSED';msg('Preview paused.')};
+$('prev').onclick=()=>{if(!photos.length)return;elapsed=Math.max(0,elapsed-(+$('duration').value*1000/photos.length));render(elapsed)};
+$('next').onclick=()=>{if(!photos.length)return;elapsed+=+$('duration').value*1000/photos.length;render(elapsed)};
+$('duration').oninput=e=>$('durLabel').textContent=e.target.value+' seconds';
+$('entryTime').oninput=e=>{$('entryTimeLabel').textContent=(e.target.value/10).toFixed(1)+' sec';render(elapsed)};
+$('pace').oninput=e=>{$('paceLabel').textContent=['Very slow','Slow','Balanced','Energetic','Fast'][e.target.value-1];render(elapsed)};
+$('sceneEntry').onchange=e=>{if(photos.length){sceneEntries[chosen]=e.target.value;render(elapsed)}};
+$('sceneExit').onchange=e=>{if(photos.length){sceneExits[chosen]=e.target.value;render(elapsed)}};
+['entryStyle','exitStyle','filmLook','letterbox','frameStyle','pace','entryTime'].forEach(id=>$(id).addEventListener('change',()=>render(elapsed)));
+
+$('focus').oninput=e=>{$('focusLabel').textContent=e.target.value<40?'Left':e.target.value>60?'Right':'Center';render(elapsed)};
+$('aspect').onchange=()=>{resize();render(elapsed)};
+$('hold').oninput=e=>{$('holdLabel').textContent=e.target.value<=2?'Short':e.target.value>=4?'Selected scene longer':'Even';render(elapsed)};
+['titleText','subtitleText','textPlace','textMode','signature','safeFrame'].forEach(id=>$(id).addEventListener('input',()=>render(elapsed)));
+$('sceneUp').onclick=()=>{if(chosen>0){[photos[chosen-1],photos[chosen]]=[photos[chosen],photos[chosen-1]];[sceneEntries[chosen-1],sceneEntries[chosen]]=[sceneEntries[chosen],sceneEntries[chosen-1]];[sceneExits[chosen-1],sceneExits[chosen]]=[sceneExits[chosen],sceneExits[chosen-1]];chosen--;syncSceneAnimationControls();setThumbs();render(elapsed);msg('Scene moved earlier in your film.')}};
+$('sceneDown').onclick=()=>{if(chosen<photos.length-1){[photos[chosen+1],photos[chosen]]=[photos[chosen],photos[chosen+1]];[sceneEntries[chosen+1],sceneEntries[chosen]]=[sceneEntries[chosen],sceneEntries[chosen+1]];[sceneExits[chosen+1],sceneExits[chosen]]=[sceneExits[chosen],sceneExits[chosen+1]];chosen++;syncSceneAnimationControls();setThumbs();render(elapsed);msg('Scene moved later in your film.')}};
+$('cameraMove').onchange=()=>render(elapsed);
+$('asciiLook').onchange=()=>render(elapsed);
+$('preset').onchange=e=>{
+const recipes={
+royal:{grade:'gold',transition:'wipe',asciiMode:'morph',fx:['particles','grain','light','vignette','glow','bokeh','burn']},
+noir:{grade:'noir',transition:'dissolve',asciiMode:'morph',fx:['grain','vignette','scan','halftone']},
+dream:{grade:'rose',transition:'dissolve',asciiMode:'particles',fx:['particles','light','glow','bokeh','vignette']},
+retro:{grade:'warm',transition:'flash',asciiMode:'overlay',fx:['grain','light','vignette','burn']},
+digital:{grade:'matrix',transition:'glitch',asciiMode:'particles',fx:['particles','scan','rgb','halftone']},
+minimal:{grade:'silver',transition:'dissolve',asciiMode:'off',fx:['vignette']}
+};
+let r=recipes[e.target.value];if(!r)return;
+$('grade').value=r.grade;$('transition').value=r.transition;$('asciiMode').value=r.asciiMode;
+document.querySelectorAll('[data-fx]').forEach(c=>c.checked=r.fx.includes(c.dataset.fx));
+render(elapsed);msg('Preset applied. Fine-tune any effect you like.');
+};
+$('motion').oninput=e=>$('motionLabel').textContent=['Off','Subtle','Cinematic','Dynamic'][e.target.value];
+document.querySelectorAll('select,[data-fx]').forEach(el=>el.addEventListener('change',()=>render(elapsed)));
+$('music').onchange=e=>{audioFile=e.target.files[0]||null;$('musicName').textContent=audioFile?`Selected: ${audioFile.name}`:'No soundtrack selected.'};
+$('volume').oninput=e=>$('volLabel').textContent=e.target.value+'%';
+$('musicPlay').onclick=()=>{if(!audioFile){$('musicName').textContent='Choose a soundtrack first.';return}if(musicPreview){musicPreview.pause();musicPreview=null}musicPreview=new Audio(URL.createObjectURL(audioFile));musicPreview.volume=+$('volume').value/100;musicPreview.play().catch(()=>{});$('musicName').textContent='Previewing soundtrack.'};
+$('musicStop').onclick=()=>{if(musicPreview)musicPreview.pause();$('musicName').textContent=audioFile?`Selected: ${audioFile.name}`:'No soundtrack selected.'};
+function asciiString(img){let cols=+$('resolution').value>=1440?180:144,rows=Math.round(cols*16/9),c=document.createElement('canvas');c.width=cols;c.height=rows;let x=c.getContext('2d');x.drawImage(img,0,0,cols,rows);let d=x.getImageData(0,0,cols,rows).data,out='';for(let y=0;y<rows;y++){for(let z=0;z<cols;z++){let i=(y*cols+z)*4,l=.2126*d[i]+.7152*d[i+1]+.0722*d[i+2];out+=chars[Math.min(chars.length-1,Math.floor((255-l)/256*chars.length))]}out+='\n'}return out}
+function download(blob,name){let a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),60000)}
+function asciiExport(){if(!photos.length)return null;let txt=asciiString(photos[chosen]);let c=document.createElement('canvas');c.width=1080;c.height=1920;let x=c.getContext('2d');x.fillStyle='#050505';x.fillRect(0,0,c.width,c.height);x.fillStyle='#f1e0bd';x.font='10px monospace';x.textBaseline='top';let lines=txt.trimEnd().split('\n'),lh=1920/lines.length;lines.forEach((line,i)=>x.fillText(line,0,i*lh));return {txt,c}}
+$('asciiTxt').onclick=()=>{let a=asciiExport();if(!a){msg('Add a photo first.');return}download(new Blob([a.txt],{type:'text/plain'}),'saumya-creation-ascii.txt')};
+$('asciiPng').onclick=()=>{let a=asciiExport();if(!a){msg('Add a photo first.');return}a.c.toBlob(b=>download(b,'saumya-creation-ascii.png'))};
+async function startAudioMix(stream){if(!audioFile)return stream;let AC=window.AudioContext||window.webkitAudioContext;if(!AC)return stream;audioCtx=new AC();await audioCtx.resume();let dest=audioCtx.createMediaStreamDestination(),audio=new Audio(URL.createObjectURL(audioFile));audio.loop=true;sourceNode=audioCtx.createMediaElementSource(audio);gainNode=audioCtx.createGain();gainNode.gain.value=+$('volume').value/100;sourceNode.connect(gainNode);gainNode.connect(dest);audio.play().catch(()=>{});return new MediaStream([...stream.getVideoTracks(),...dest.stream.getAudioTracks()])}
+$('export').onclick=async()=>{
+ if(!photos.length){$('exportStatus').textContent='Add photos before rendering.';return}
+ if(!canvas.captureStream||!window.MediaRecorder){$('exportStatus').textContent='Video recording is not supported in this browser.';return}
+ playing=false;cancelAnimationFrame(raf);resize();render(0);
+ const requestedFps=+$('fps').value||30,fps=Math.min(30,requestedFps),total=+$('duration').value*1000;
+ if(+$('resolution').value>=1440&&requestedFps===60){$('exportStatus').textContent='1440p at 60 FPS is very demanding on phones. Choose 1080p or 30 FPS for a more reliable export.';return}
+ let stream,videoTrack,manualFrames=false;
+ try{stream=canvas.captureStream(0);videoTrack=stream.getVideoTracks()[0];manualFrames=!!(videoTrack&&typeof videoTrack.requestFrame==='function');if(!manualFrames){stream.getTracks().forEach(t=>t.stop());stream=canvas.captureStream(fps);videoTrack=stream.getVideoTracks()[0]}}catch(e){stream=canvas.captureStream(fps);videoTrack=stream.getVideoTracks()[0]}
+ try{stream=await startAudioMix(stream)}catch(e){$('exportStatus').textContent='Could not add soundtrack; exporting without music.'}
+ const candidates=['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm','video/mp4;codecs=avc1.42E01E','video/mp4'];
+ const mime=candidates.find(m=>MediaRecorder.isTypeSupported(m));
+ if(!mime){$('exportStatus').textContent='This browser has no supported video recording format. Try Chrome.';stream.getTracks().forEach(t=>t.stop());return}
+ let rec;try{rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:+$('quality').value*1000000})}catch(e){$('exportStatus').textContent='Recorder could not start. Choose 720p / Standard quality.';stream.getTracks().forEach(t=>t.stop());return}
+ const chunks=[];let stopped=false,rafExport=0,lastFrame=0,frameInterval=1000/fps,finishTimer=0;
+ rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+ rec.onerror=()=>{$('exportStatus').textContent='Export failed. Retry at 720p / 30 FPS.';try{if(rec.state!=='inactive')rec.stop()}catch(e){}};
+ rec.onstop=async()=>{
+   let blob=new Blob(chunks,{type:mime});const ext=mime.includes('mp4')?'mp4':'webm';
+   stream.getTracks().forEach(t=>t.stop());
+   if(audioCtx){try{await audioCtx.close()}catch(e){}audioCtx=null}
+   if(blob.size<12000){$('exportStatus').textContent='Export incomplete: video data was not captured. Keep this page open and retry at 720p / 30 FPS.';return}
+   // Chrome's chunked MediaRecorder WebM commonly omits the EBML Duration field.
+   // Some Android Gallery/share apps then report a 1-second clip. Repair the container metadata.
+   if(ext==='webm'){
+     if(typeof window.ysFixWebmDuration==='function'){
+       try{blob=await window.ysFixWebmDuration(blob,total,undefined,{logger:false});}
+       catch(err){$('exportStatus').textContent='Video recorded, but duration metadata repair failed. Keep this page online and retry.';return;}
+     } else {
+       $('exportStatus').textContent='Duration repair library did not load. Connect internet and retry export.';return;
+     }
+   }
+   // Verify the saved container reports the expected timeline before offering the download.
+   const testUrl=URL.createObjectURL(blob),testVideo=document.createElement('video');
+   testVideo.preload='metadata';testVideo.src=testUrl;
+   const verified=await new Promise(resolve=>{let done=false;const finish=v=>{if(done)return;done=true;clearTimeout(timer);resolve(v)};const timer=setTimeout(()=>finish(false),10000);testVideo.onloadedmetadata=()=>finish(Number.isFinite(testVideo.duration)&&testVideo.duration>=total/1000-1.5);testVideo.onerror=()=>finish(false);});
+   testVideo.removeAttribute('src');testVideo.load();URL.revokeObjectURL(testUrl);
+   if(!verified){$('exportStatus').textContent='Export file failed duration verification. No broken file was downloaded; retry at 720p / 30 FPS.';return}
+   download(blob,`saumya-creation-film.${ext}`);
+   $('exportStatus').textContent=`Verified · ${ext.toUpperCase()} · ${Math.round(total/1000)} sec · ${canvas.width} × ${canvas.height} · ${fps} FPS · ${(blob.size/1048576).toFixed(1)} MB`;
+ };
+ $('exportStatus').textContent='Rendering… keep Chrome in foreground and screen awake.';$('bar').style.width='0%';
+ try{rec.start(1000)}catch(e){$('exportStatus').textContent='Recorder could not start. Choose lower quality.';stream.getTracks().forEach(t=>t.stop());return}
+ const began=performance.now();
+ function finish(){if(stopped)return;stopped=true;cancelAnimationFrame(rafExport);clearTimeout(finishTimer);render(total-1);if(manualFrames)videoTrack.requestFrame();$('exportStatus').textContent='Finalizing video… please wait.';try{rec.requestData()}catch(e){}finishTimer=setTimeout(()=>{try{if(rec.state==='recording')rec.stop()}catch(e){}},1600)}
+ function frame(now){if(stopped)return;const passed=Math.min(total,Math.max(0,now-began));if(now-lastFrame>=frameInterval-1||passed>=total){render(passed);if(manualFrames)videoTrack.requestFrame();lastFrame=now}const pct=Math.min(100,Math.floor(passed/total*100));$('bar').style.width=pct+'%';$('exportStatus').textContent=`Rendering ${pct}% · ${Math.ceil((total-passed)/1000)} sec remaining · Keep Chrome open`;if(passed>=total){finish();return}rafExport=requestAnimationFrame(frame)}
+ render(0);if(manualFrames)videoTrack.requestFrame();rafExport=requestAnimationFrame(frame);
+};
+resize();render();
+})();
+</script>
+</body>
+</html>
